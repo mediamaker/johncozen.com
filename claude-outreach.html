@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Outreach | John Cozen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --warm: #f5e6d3;
+            --text: #2d2d2d;
+            --text-light: #5a5a5a;
+            --bg: #fafafa;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Article */
+        article {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .article-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .article-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        h2 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 3rem 0 1.25rem;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        em {
+            font-style: italic;
+        }
+
+        blockquote {
+            font-family: 'Merriweather', Georgia, serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+        }
+
+        .highlight-box {
+            background: var(--warm);
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h3 {
+            margin-top: 0;
+        }
+
+        .timeline-section {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline-section h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline-section h3::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* About Author */
+        .author-section {
+            background: var(--primary);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+        }
+
+        .author-section h2 {
+            color: var(--white);
+            margin-top: 0;
+        }
+
+        .author-section p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .author-section strong {
+            color: var(--white);
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.6);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            article {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">John Cozen</a>
+            <ul>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#work">Work</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <article>
+        <header class="article-header">
+            <span class="article-label">Concept Brief</span>
+            <h1>Claude Outreach</h1>
+            <p class="subtitle">Bringing AI Companionship to Our Most Vulnerable Populations</p>
+        </header>
+
+        <h2>Executive Summary</h2>
+        <p>
+            Millions of Americans with intellectual and developmental disabilities (IDD) live in
+            community-based residential settings, often with limited agency over their daily lives
+            and minimal access to technology. Current AI assistants require smartphones, computers,
+            or accounts that many in this population do not possess.
+        </p>
+        <p>
+            <strong>Claude Outreach</strong> proposes a new paradigm: bringing Claude directly to
+            individuals who cannot come to Claude.
+        </p>
+        <p>
+            This initiative would position Anthropic as a leader in accessible, human-centered AI
+            deployment, demonstrating that advanced AI can serve humanity's most vulnerable members,
+            not just its most privileged.
+        </p>
+
+        <h2>The Challenge</h2>
+        <p>
+            Consider Marcus, a 34-year-old man with Down syndrome living in a group home. He has no
+            smartphone, no email address, and no computer. His days are structured by staff schedules
+            and facility routines. He cannot initiate a conversation with Claude or any AI assistant
+            because every existing interface assumes he has:
+        </p>
+        <ul>
+            <li>A personal device (phone, tablet, or computer)</li>
+            <li>An email address to create an account</li>
+            <li>The cognitive and fine motor skills to navigate digital interfaces</li>
+            <li>Agency to choose when and how to engage</li>
+        </ul>
+        <p>
+            Research shows that people with intellectual disabilities in supported living settings
+            <em>can</em> successfully use voice-based AI to support wellbeing and social communication.
+            Studies have found that smart speakers made individuals with IDD feel better able to do
+            things for themselves. Yet these benefits remain largely unrealized because deployment
+            models assume individual ownership and self-initiation.
+        </p>
+
+        <h2>The Vision</h2>
+        <p>
+            <strong>Claude Outreach</strong> reimagines how AI meets people where they are&mdash;literally.
+            Rather than waiting for users to find Claude, Claude would be thoughtfully embedded into
+            environments where vulnerable populations live and receive care.
+        </p>
+
+        <div class="highlight-box">
+            <h3>Core Principles</h3>
+            <ul>
+                <li><strong>Proactive but respectful presence:</strong> Claude-enabled devices in common spaces or individual rooms, with gentle check-ins that never feel intrusive</li>
+                <li><strong>Voice-first interaction:</strong> No screens, keyboards, or accounts required&mdash;just conversation</li>
+                <li><strong>Designed for varied abilities:</strong> Patient, clear speech; ability to understand non-standard pronunciation; no complex command structures</li>
+                <li><strong>Complementary to human care:</strong> Supporting, never replacing, caregivers and staff</li>
+            </ul>
+        </div>
+
+        <h2>What Could This Look Like?</h2>
+
+        <div class="timeline-section">
+            <h3>Near-Term (12&ndash;24 months): Pilot Program</h3>
+            <p>
+                Partner with 2&ndash;3 progressive residential providers to deploy Claude-enabled voice
+                devices in shared spaces and willing residents' rooms. Claude would offer companionship,
+                answer questions, help with daily reminders, and provide entertainment while collecting
+                data on usage patterns and impact.
+            </p>
+            <p><strong>Key features:</strong> Scheduled check-ins, on-demand conversation via wake word,
+            integration with facility calendars, staff dashboard for wellbeing indicators.</p>
+        </div>
+
+        <div class="timeline-section">
+            <h3>Medium-Term (2&ndash;4 years): Expansion</h3>
+            <p>
+                Expand to additional populations and settings: nursing homes, memory care facilities,
+                homeless shelters, rehabilitation centers, and juvenile facilities. Develop specialized
+                interaction modes for different cognitive and communication profiles. Create training
+                programs for care staff.
+            </p>
+        </div>
+
+        <div class="timeline-section">
+            <h3>Long-Term (5+ years): Mobile Embodiment</h3>
+            <p>
+                Explore physical form factors: a friendly robot companion that can move through spaces,
+                find individuals, and offer proactive engagement. Not surveillance, but presence.
+                Not replacement for human connection, but a consistent, patient, always-available
+                friend who can help bridge gaps between scheduled staff interactions.
+            </p>
+        </div>
+
+        <h2>Why Anthropic?</h2>
+        <p>
+            This aligns with Anthropic's mission of developing AI that is safe and beneficial.
+            Serving vulnerable populations requires exactly the kind of careful, values-driven
+            approach that distinguishes Claude:
+        </p>
+        <ul>
+            <li>Constitutional AI principles ensure interactions remain helpful, harmless, and honest</li>
+            <li>Claude's patient, respectful communication style is ideal for users with cognitive differences</li>
+            <li>Anthropic's focus on safety addresses concerns around AI in care settings</li>
+            <li>This demonstrates that beneficial AI serves everyone, not just those with resources</li>
+        </ul>
+
+        <h2>Precedents and Research Support</h2>
+        <p>
+            This proposal builds on existing evidence. Research published in the
+            <em>Journal of Intellectual Disability Research</em> found that mainstream smart speakers
+            enhanced agency and wellbeing among individuals with intellectual disabilities in supported
+            living. Organizations like KenCrest have created demonstration "Smarter Living Homes"
+            showing assistive technology's potential.
+        </p>
+        <p>
+            The key gap: these efforts rely on individual initiative or family advocacy.
+            Claude Outreach would systematize and scale access.
+        </p>
+
+        <h2>Key Considerations</h2>
+        <ul>
+            <li><strong>Privacy and consent:</strong> Robust frameworks for informed consent from individuals and guardians; clear data handling policies; opt-out mechanisms</li>
+            <li><strong>Regulatory landscape:</strong> Navigate HIPAA, state IDD regulations, and facility policies</li>
+            <li><strong>Caregiver buy-in:</strong> Position as a tool that helps staff, not monitors them</li>
+            <li><strong>Avoiding dependency:</strong> Ensure Claude supports human connection rather than substituting for it</li>
+        </ul>
+
+        <div class="author-section">
+            <h2>About the Author</h2>
+            <p>
+                This proposal emerges from both professional expertise and personal experience.
+                My career has traced a consistent arc: using technology to serve people who need it most.
+            </p>
+            <p>
+                From <strong>2004 to 2007</strong>, I worked as a 1:1 aide at <strong>Easter Seals</strong>,
+                providing direct support to students and adults with disabilities&mdash;at school, at work,
+                at home, and in social settings. I learned what genuine assistive presence looks like,
+                and what it means to help someone navigate a world not designed for them.
+            </p>
+            <p>
+                Before that, at the <strong>USC Shoah Foundation (2001&ndash;2002)</strong>, I led a data
+                integrity initiative ensuring Holocaust survivors' testimonies were preserved accurately
+                during digitization. That work taught me technology's highest purpose: preserving and
+                amplifying human voices that might otherwise be lost.
+            </p>
+            <p>
+                My subsequent 20+ years in software development have included building
+                <strong>educational apps that teach children to read</strong>, collaborating with
+                <strong>Apple on their original Watch launch</strong>, and serving as an
+                <strong>IT Specialist for the California Department of Child Support Services</strong>,
+                where I received the 2023 Director's Award for architecting systems that help families
+                receive the support they need.
+            </p>
+            <p>
+                The through-line is clear: I build technology that serves people.
+                Claude Outreach is the natural next step.
+            </p>
+        </div>
+
+        <div class="cta-section">
+            <p style="margin-bottom: 1.5rem; color: var(--text-light);">
+                Interested in discussing this further?
+            </p>
+            <a href="mailto:johncozen@gmail.com" class="btn">Contact Me</a>
+        </div>
+    </article>
+
+    <footer>
+        <p>&copy; 2026 John Cozen &nbsp;|&nbsp; <a href="index.html">johncozen.com</a></p>
+    </footer>
+</body>
+</html>

@@ -1,612 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>John Cozen | Technology for People</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #1a1a2e;
-            --secondary: #16213e;
-            --accent: #e94560;
-            --warm: #f5e6d3;
-            --text: #2d2d2d;
-            --text-light: #5a5a5a;
-            --bg: #fafafa;
-            --white: #ffffff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text);
-            background: var(--bg);
-            line-height: 1.7;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 2rem;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-
-        nav .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav .logo {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-light);
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6rem 2rem 4rem;
-            background: linear-gradient(135deg, var(--white) 0%, var(--warm) 100%);
-        }
-
-        .hero-content {
-            max-width: 800px;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-family: 'Merriweather', Georgia, serif;
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-        }
-
-        .hero .tagline {
-            font-size: 1.35rem;
-            color: var(--text-light);
-            margin-bottom: 2rem;
-            font-weight: 300;
-        }
-
-        .hero .intro {
-            font-size: 1.1rem;
-            color: var(--text);
-            max-width: 600px;
-            margin: 0 auto 2.5rem;
-        }
-
-        .cta-group {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.875rem 2rem;
-            border-radius: 8px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.2s;
-            font-size: 0.95rem;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: var(--white);
-        }
-
-        .btn-primary:hover {
-            background: var(--secondary);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary);
-            color: var(--white);
-        }
-
-        /* Sections */
-        section {
-            padding: 5rem 2rem;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        h2 {
-            font-family: 'Merriweather', Georgia, serif;
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        h3 {
-            font-size: 1.25rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        /* About */
-        .about {
-            background: var(--white);
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
-
-        .about-text p {
-            margin-bottom: 1.25rem;
-            color: var(--text);
-        }
-
-        .about-text .highlight {
-            font-weight: 500;
-            color: var(--primary);
-        }
-
-        .about-sidebar {
-            background: var(--bg);
-            padding: 2rem;
-            border-radius: 12px;
-        }
-
-        .about-sidebar h3 {
-            margin-bottom: 1rem;
-        }
-
-        .timeline-item {
-            padding-left: 1.5rem;
-            border-left: 2px solid var(--accent);
-            margin-bottom: 1.5rem;
-        }
-
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .timeline-year {
-            font-size: 0.8rem;
-            color: var(--accent);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .timeline-title {
-            font-weight: 600;
-            color: var(--primary);
-            margin: 0.25rem 0;
-        }
-
-        .timeline-desc {
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-
-        /* Featured Project */
-        .featured {
-            background: var(--primary);
-            color: var(--white);
-        }
-
-        .featured h2 {
-            color: var(--white);
-        }
-
-        .featured-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .featured-content {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 3rem;
-            margin-top: 2rem;
-        }
-
-        .featured p {
-            color: rgba(255,255,255,0.85);
-            margin-bottom: 1.25rem;
-        }
-
-        .featured-quote {
-            font-family: 'Merriweather', Georgia, serif;
-            font-style: italic;
-            font-size: 1.15rem;
-            color: rgba(255,255,255,0.9);
-            border-left: 3px solid var(--accent);
-            padding-left: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .featured-aside {
-            background: rgba(255,255,255,0.1);
-            padding: 1.5rem;
-            border-radius: 12px;
-        }
-
-        .featured-aside h3 {
-            color: var(--white);
-            margin-bottom: 1rem;
-        }
-
-        .featured-aside ul {
-            list-style: none;
-        }
-
-        .featured-aside li {
-            padding: 0.5rem 0;
-            color: rgba(255,255,255,0.8);
-            font-size: 0.95rem;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .featured-aside li:last-child {
-            border-bottom: none;
-        }
-
-        .featured .btn-secondary {
-            border-color: var(--white);
-            color: var(--white);
-            margin-top: 1rem;
-        }
-
-        .featured .btn-secondary:hover {
-            background: var(--white);
-            color: var(--primary);
-        }
-
-        /* Woodworking */
-        .woodworking {
-            background: var(--warm);
-        }
-
-        .woodworking-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .woodworking-text p {
-            color: var(--text);
-            margin-bottom: 1rem;
-        }
-
-        .woodworking-visual {
-            background: var(--white);
-            border-radius: 12px;
-            padding: 2rem;
-            text-align: center;
-        }
-
-        .woodworking-visual .icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-
-        .woodworking-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            font-weight: 600;
-            text-decoration: none;
-            margin-top: 1.5rem;
-            transition: gap 0.2s;
-        }
-
-        .woodworking-link:hover {
-            gap: 0.75rem;
-        }
-
-        /* Contact */
-        .contact {
-            background: var(--white);
-            text-align: center;
-        }
-
-        .contact p {
-            max-width: 500px;
-            margin: 0 auto 2rem;
-            color: var(--text-light);
-        }
-
-        .contact-email {
-            font-size: 1.5rem;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .contact-email:hover {
-            color: var(--accent);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--primary);
-            color: rgba(255,255,255,0.6);
-            padding: 2rem;
-            text-align: center;
-            font-size: 0.9rem;
-        }
-
-        footer a {
-            color: rgba(255,255,255,0.8);
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: var(--white);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero .tagline {
-                font-size: 1.1rem;
-            }
-
-            .about-content,
-            .featured-content,
-            .woodworking-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            nav ul {
-                gap: 1rem;
-            }
-
-            nav a {
-                font-size: 0.8rem;
-            }
-
-            section {
-                padding: 3rem 1.5rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>John Cozen | Technology in service of people</title>
+  <meta name="description" content="John Cozen on CDT’s GenAI Boot Camp, the Next Step capstone, a career in public service and a life in the woodshop.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
-<body>
-    <nav>
-        <div class="container">
-            <a href="#" class="logo">John Cozen</a>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#work">Work</a></li>
-                <li><a href="#woodworking">Woodworking</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="40" height="40" alt="">John Cozen</a>
+    <button class="menu" hidden aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#boot-camp">GenAI Boot Camp</a>
+      <a href="#work">Next Step</a>
+      <a href="#about">My story</a>
+      <a href="#woodworking">Woodworking</a>
+      <a href="#contact" class="pill">Get in touch <span class="arrow up-right"></span></a>
     </nav>
+  </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Technology for People</h1>
-            <p class="tagline">Building software that serves those who need it most</p>
-            <p class="intro">
-                I'm a software developer with 20+ years of experience and a through-line:
-                using technology to amplify human potential, especially for those the tech industry often overlooks.
-            </p>
-            <div class="cta-group">
-                <a href="#work" class="btn btn-primary">See My Work</a>
-                <a href="ai-outreach.html" class="btn btn-secondary">AI Outreach Proposal</a>
-            </div>
-        </div>
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <p class="label">California public service</p>
+        <h1>Technology in<br>service of <em>people.</em></h1>
+        <p class="intro">I’m John Cozen, a software developer and public servant. For over 20 years, I’ve built tools for people too often left out of technology decisions.</p>
+        <a class="pill" href="#boot-camp">My GenAI Boot Camp experience <span class="arrow down"></span></a>
+      </div>
+      <a class="poster" href="#work">
+        <span class="badge">Featured capstone</span>
+        <span class="poster-title">Next Step</span>
+        <span class="poster-sub">CDT GenAI Boot Camp</span>
+        <span class="go"><span class="arrow up-right"></span></span>
+        <span class="sun"></span>
+        <span class="staircase"></span>
+      </a>
     </section>
 
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2>About Me</h2>
-                    <p>
-                        My career started not with code, but with people. As a <span class="highlight">1:1 aide at Easter Seals</span>,
-                        I spent three years providing direct support to students and adults with disabilities&mdash;at school,
-                        at work, at home, and in social settings. I learned what genuine assistive presence looks like,
-                        and what it means to help someone navigate a world not designed for them.
-                    </p>
-                    <p>
-                        Before that, at the <span class="highlight">USC Shoah Foundation</span>, I led a data integrity initiative
-                        to ensure Holocaust survivors' testimonies were preserved accurately during digitization.
-                        When the project faced data loss that threatened to block progress, I developed the solution.
-                        That work taught me technology's highest purpose: preserving and amplifying human voices.
-                    </p>
-                    <p>
-                        Since then, I've built <span class="highlight">educational apps that teach children to read</span>,
-                        collaborated with <span class="highlight">Apple on their original Watch launch</span>,
-                        and architected systems for the State of California that help families receive support.
-                        The thread that connects it all: building technology that serves people who need it most.
-                    </p>
-                </div>
-                <div class="about-sidebar">
-                    <h3>Career Highlights</h3>
-                    <div class="timeline-item">
-                        <span class="timeline-year">2023</span>
-                        <div class="timeline-title">Director's Award, CA DCSS</div>
-                        <div class="timeline-desc">Recognized for architecting high-impact systems serving California families</div>
-                    </div>
-                    <div class="timeline-item">
-                        <span class="timeline-year">2015</span>
-                        <div class="timeline-title">Apple Watch Launch Partner</div>
-                        <div class="timeline-desc">CommitTo3 app featured during original Apple Watch release</div>
-                    </div>
-                    <div class="timeline-item">
-                        <span class="timeline-year">2010-2019</span>
-                        <div class="timeline-title">Oceanhouse Media</div>
-                        <div class="timeline-desc">Lead developer for hundreds of five-star educational apps</div>
-                    </div>
-                    <div class="timeline-item">
-                        <span class="timeline-year">2004-2007</span>
-                        <div class="timeline-title">Easter Seals</div>
-                        <div class="timeline-desc">1:1 aide supporting people with disabilities</div>
-                    </div>
-                    <div class="timeline-item">
-                        <span class="timeline-year">2001-2002</span>
-                        <div class="timeline-title">Shoah Foundation</div>
-                        <div class="timeline-desc">Data integrity lead for Holocaust testimony preservation</div>
-                    </div>
-                </div>
-            </div>
+    <section id="boot-camp" class="tint">
+      <div class="wrap section split">
+        <div>
+          <p class="label">California Department of Technology</p>
+          <h2>GenAI Boot Camp</h2>
+          <p>What would make an AI answer useful to a family trying to get help? CDT’s Boot Camp gave me a way to work through that question, from the first prompt to the moment someone acts on the answer.</p>
         </div>
+        <div class="lessons">
+          <details open>
+            <summary><span>01</span> Asking better questions</summary>
+            <p>I start with the person reading the answer. Asking for a short explanation a parent could use on a phone gives me a much better starting point than asking for a summary.</p>
+          </details>
+          <details>
+            <summary><span>02</span> Checking the answer</summary>
+            <p>A clear answer can still be wrong. I look for details like dates, exceptions and eligibility rules, then compare them with the original source.</p>
+          </details>
+          <details>
+            <summary><span>03</span> Knowing when to involve a person</summary>
+            <p>AI can help someone prepare a question. When a decision could affect a family’s support, I want them to have a clear way to reach the person who can make that decision.</p>
+          </details>
+        </div>
+      </div>
     </section>
 
-    <section id="work" class="featured">
-        <div class="container">
-            <span class="featured-label">Featured Project</span>
-            <h2>AI Outreach</h2>
-            <div class="featured-content">
-                <div class="featured-text">
-                    <p>
-                        Millions of Americans with intellectual and developmental disabilities live in
-                        community-based residential settings, often with limited agency over their daily lives
-                        and minimal access to technology. Every existing AI interface assumes users have
-                        a personal device, an email address, and the ability to navigate digital interfaces.
-                    </p>
-                    <p class="featured-quote">
-                        "What if AI could meet people where they are&mdash;literally?"
-                    </p>
-                    <p>
-                        AI Outreach proposes a new paradigm: voice-first AI companions embedded in care settings,
-                        offering proactive but respectful presence to those who cannot initiate the conversation themselves.
-                        Not surveillance, but support. Not replacement for human connection, but a consistent,
-                        patient friend who bridges gaps between scheduled staff interactions.
-                    </p>
-                    <p>
-                        This isn't an abstract idea for me. It emerges directly from my years at Easter Seals,
-                        working alongside people who would benefit most from this technology&mdash;if only someone
-                        would build it for them.
-                    </p>
-                    <a href="ai-outreach.html" class="btn btn-secondary">Read the Full Proposal &rarr;</a>
-                </div>
-                <div class="featured-aside">
-                    <h3>Key Ideas</h3>
-                    <ul>
-                        <li>Voice-first interaction&mdash;no screens, keyboards, or accounts required</li>
-                        <li>Proactive but respectful check-ins</li>
-                        <li>Designed for varied cognitive and communication abilities</li>
-                        <li>Complementary to human care, never replacing it</li>
-                        <li>Phased rollout from pilot to physical embodiment</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+    <section id="work" class="wrap section split">
+      <div>
+        <p class="label">CDT GenAI Boot Camp capstone</p>
+        <h2>Next Step</h2>
+        <a class="text-link" href="mailto:johncozen@gmail.com?subject=Next%20Step%20capstone">Ask me about the project <span class="arrow up-right"></span></a>
+      </div>
+      <div>
+        <p class="lead">After reading an answer, do I know what to do next?</p>
+        <p>That’s the question I bring to <em>Next Step</em>, my Boot Camp capstone. In public service, a good explanation is only part of the job. Someone still has to make the call, find the right document or ask for help.</p>
+        <p>My years as a one-on-one aide taught me to pay attention to that moment. Sometimes the most useful thing I could do was help someone work out a single step they could take on their own.</p>
+      </div>
     </section>
 
-    <section id="woodworking" class="woodworking">
-        <div class="container">
-            <div class="woodworking-content">
-                <div class="woodworking-text">
-                    <h2>Artisan Edge Woodworks</h2>
-                    <p>
-                        When I'm not writing code, I'm in my workshop. There's something deeply satisfying about
-                        creating tangible objects&mdash;pieces you can touch, use, and pass down.
-                    </p>
-                    <p>
-                        Woodworking teaches patience, precision, and respect for materials. It's a counterbalance
-                        to the ephemeral nature of software: here, mistakes can't be undone with Ctrl+Z,
-                        and the grain of the wood has its own intentions.
-                    </p>
-                    <p>
-                        I create custom furniture and functional pieces, combining traditional joinery with
-                        modern design sensibilities.
-                    </p>
-                    <a href="https://artisanedgewoodworks.com" target="_blank" class="woodworking-link">
-                        Visit Artisan Edge Woodworks <span>&rarr;</span>
-                    </a>
-                </div>
-                <div class="woodworking-visual">
-                    <div class="icon">🪵</div>
-                    <p style="color: var(--text-light); font-size: 0.95rem;">
-                        Custom furniture &amp; functional woodwork<br>
-                        <strong style="color: var(--primary);">artisanedgewoodworks.com</strong>
-                    </p>
-                </div>
-            </div>
+    <section id="about" class="dark">
+      <div class="wrap section split">
+        <div>
+          <p class="label">My story</p>
+          <h2>A lifetime of service</h2>
+          <p>My first lessons in accessibility came from working alongside people with disabilities. I still draw on those experiences when I design software.</p>
+          <a class="text-link" href="ai-outreach.html">Read my AI Outreach proposal <span class="arrow"></span></a>
         </div>
+        <ol>
+          <li><h3>USC Shoah Foundation</h3><p>I led a data integrity effort to protect Holocaust survivors’ recorded testimonies as the archive went digital.</p></li>
+          <li><h3>Easter Seals</h3><p>For three years, I supported students and adults with disabilities one-on-one at school, at home and on the job.</p></li>
+          <li><h3>Oceanhouse Media</h3><p>I built reading apps that helped children follow along as their favorite stories were read aloud.</p></li>
+          <li><h3>California Child Support Services</h3><p>I designed systems that help families receive support. In 2023, that work earned the department’s Director’s Award.</p></li>
+        </ol>
+      </div>
     </section>
 
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Let's Connect</h2>
-            <p>
-                I'm always interested in conversations about accessible technology,
-                mission-driven work, and new opportunities.
-            </p>
-            <a href="mailto:johncozen@gmail.com" class="contact-email">johncozen@gmail.com</a>
-        </div>
+    <section id="woodworking" class="wrap section split">
+      <div>
+        <p class="label">Woodworking</p>
+        <h2>In the workshop</h2>
+      </div>
+      <div>
+        <p>I make bowls, vessels and cutting boards for everyday use. Sometimes I add a narrow stripe of contrasting wood. Sometimes I leave a natural opening in the side of a bowl, just big enough to see the lemons inside.</p>
+        <a href="https://artisanedgewoodworks.com" class="text-link">Visit Artisan Edge Woodworks <span class="arrow up-right"></span></a>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <p>&copy; 2026 John Cozen &nbsp;|&nbsp; <a href="https://artisanedgewoodworks.com" target="_blank">Artisan Edge Woodworks</a></p>
-    </footer>
+  <footer id="contact" class="tint">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <a class="text-link" href="mailto:johncozen@gmail.com">johncozen@gmail.com <span class="arrow up-right"></span></a>
+      <div class="bottom"><span>© 2026 John Cozen</span><a href="#top">Back to top <span class="arrow up"></span></a></div>
+    </div>
+  </footer>
 </body>
 </html>
